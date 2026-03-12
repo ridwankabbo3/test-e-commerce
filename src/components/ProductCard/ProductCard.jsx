@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { FiStar, FiHeart, FiShoppingCart, FiEye } from 'react-icons/fi';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../utils/format';
+import { BASE_URL } from '../../api/axios';
 
 export default function ProductCard({ product }) {
     const { addToCart, toggleWishlist, isInWishlist, isInCart } = useCart();
@@ -31,10 +32,9 @@ export default function ProductCard({ product }) {
         <div className="bg-white rounded-2xl overflow-hidden shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover group flex flex-col">
             {/* Image */}
             <div className="relative overflow-hidden aspect-[4/3] bg-gray-50">
-                <img src={`http://192.168.1.108:8000/${product.image}`} alt={product.name}
+                <img src={`${BASE_URL}${product.image}`} alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
-                    onError={e => { e.target.src = `https://picsum.photos/seed/${product.id}/400/300`; }} />
+                    loading="lazy" />
                 {badge && <span className={`${badge.cls} absolute top-3 left-3 z-10`}>{badge.label}</span>}
 
                 {/* Action Buttons */}

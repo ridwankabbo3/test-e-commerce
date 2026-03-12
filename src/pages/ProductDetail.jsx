@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard/ProductCard';
 import { getProductById, getProducts } from '../api/products';
 import { formatPrice } from '../utils/format';
 import { useCart } from '../context/CartContext';
+import { BASE_URL } from '../api/axios';
 
 export default function ProductDetail() {
     const { id } = useParams();
@@ -50,7 +51,10 @@ export default function ProductDetail() {
         </div>
     );
 
-    const imgs = [product.image, ...Array(3).fill(0).map((_, i) => `https://picsum.photos/seed/${product.id + i + 10}/600/400`)].filter(Boolean);
+    const imgs = [
+        product.image ? (product.image.startsWith('http') ? product.image : `${BASE_URL}${product.image}`) : null,
+        ...Array(3).fill(0).map((_, i) => `https://picsum.photos/seed/${product.id + i + 10}/600/400`)
+    ].filter(Boolean);
     const price = Number(product.price);
     const originalPrice = Number(product.originalPrice);
     const discount = originalPrice && originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : null;

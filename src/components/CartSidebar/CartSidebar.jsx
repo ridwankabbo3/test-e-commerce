@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { FiX, FiTrash2, FiShoppingBag, FiArrowRight } from 'react-icons/fi';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../utils/format';
+import { BASE_URL } from '../../api/axios';
 
 export default function CartSidebar() {
     const { cartItems, cartOpen, cartTotal, cartCount, closeCartSidebar, removeFromCart, updateQuantity } = useCart();
@@ -40,7 +41,7 @@ export default function CartSidebar() {
                             {cartItems.map(item => (
                                 <div key={item.id} className="flex gap-3 bg-gray-50 border border-gray-100 rounded-2xl p-3.5 hover:border-green-200 hover:bg-green-50 transition-all">
                                     <div className="w-[70px] h-[70px] rounded-xl overflow-hidden flex-shrink-0">
-                                        <img src={item.image} alt={item.name} className="w-full h-full object-cover"
+                                        <img src={item.image ? (item.image.startsWith('http') ? item.image : `${BASE_URL}${item.image}`) : ''} alt={item.name} className="w-full h-full object-cover"
                                             onError={e => { e.target.src = `https://picsum.photos/seed/${item.id}/80/80`; }} />
                                     </div>
                                     <div className="flex-1 flex flex-col gap-1 min-w-0">

@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard/ProductCard';
 import { categories } from '../data/categories';
 import { getProducts } from '../api/products';
 import { formatPrice } from '../utils/format';
+import { BASE_URL } from '../api/axios';
 
 const features = [
     { icon: <FiTruck />, title: 'Free Delivery', desc: 'On orders over $30', color: 'text-green-primary', bg: 'bg-green-50' },
@@ -59,7 +60,7 @@ function FlashDealCard({ product }) {
         <Link to={`/product/${product.id}`}
             className="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex gap-0 group no-underline">
             <div className="w-28 h-28 flex-shrink-0 overflow-hidden">
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                <img src={`${BASE_URL}${product.image}`} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     onError={e => { e.target.src = `https://picsum.photos/seed/${product.id}/200/200`; }} />
             </div>
             <div className="flex flex-col justify-center p-4 flex-1">

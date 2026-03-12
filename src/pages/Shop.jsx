@@ -29,24 +29,29 @@ export default function Shop() {
 
     useEffect(() => {
         const fetchShopProducts = async () => {
-            if (aiProducts) return; // Don't fetch if showing AI results
+            if (aiProducts) return;
             setLoading(true);
             try {
-                const params = {
-                    category: selectedCategory !== 'all' ? selectedCategory : undefined,
-                    search: searchQuery || undefined,
-                    ordering: sort === 'price-asc' ? 'price' : sort === 'price-desc' ? '-price' : sort === 'rating' ? '-rating' : undefined
-                };
+                const params = {};
+                if (selectedCategory !== 'all') params.category = selectedCategory;
+                if (searchQuery) params.search = searchQuery;
+
+                if (sort === 'price-asc') params.ordering = 'price';
+                else if (sort === 'price-desc') params.ordering = '-price';
+                else if (sort === 'rating') params.ordering = '-rating';
+                else if (sort === 'new') params.ordering = '-created_at';
+
                 const data = await getProducts(params);
                 setProducts(data);
             } catch (err) {
                 console.error('Failed to fetch shop products:', err);
+                toast.error('Failed to load products');
             } finally {
                 setLoading(false);
             }
         };
         fetchShopProducts();
-    }, []);
+    }, [selectedCategory, searchQuery, sort, aiProducts]);
 
     useEffect(() => {
         const handleAIProducts = (e) => {
