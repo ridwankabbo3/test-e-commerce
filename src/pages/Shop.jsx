@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { FiFilter, FiGrid, FiList, FiChevronRight, FiX, FiSearch, FiCpu } from 'react-icons/fi';
 import ProductCard from '../components/ProductCard/ProductCard';
-import { categories } from '../data/categories';
-import { getProducts } from '../api/products';
+import { getProducts, getCategories, getProductsByCategory } from '../api/products';
 import toast from 'react-hot-toast';
 
 const SORT_OPTIONS = [
@@ -17,6 +16,7 @@ const SORT_OPTIONS = [
 export default function Shop() {
     const [searchParams, setSearchParams] = useSearchParams();
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
     const [aiProducts, setAiProducts] = useState(null); // null means no AI recommendations active
     const [loading, setLoading] = useState(true);
     const [sort, setSort] = useState('default');
@@ -28,12 +28,15 @@ export default function Shop() {
     const searchQuery = searchParams.get('search') || '';
 
     useEffect(() => {
+        getCategories().then(setCategories);
+    }, []);
+
+    useEffect(() => {
         const fetchShopProducts = async () => {
             if (aiProducts) return;
             setLoading(true);
             try {
                 const params = {};
-                if (selectedCategory !== 'all') params.category = selectedCategory;
                 if (searchQuery) params.search = searchQuery;
 
                 if (sort === 'price-asc') params.ordering = 'price';
@@ -41,7 +44,12 @@ export default function Shop() {
                 else if (sort === 'rating') params.ordering = '-rating';
                 else if (sort === 'new') params.ordering = '-created_at';
 
-                const data = await getProducts(params);
+                let data;
+                if (selectedCategory !== 'all') {
+                    data = await getProductsByCategory(selectedCategory, params);
+                } else {
+                    data = await getProducts(params);
+                }
                 setProducts(data);
             } catch (err) {
                 console.error('Failed to fetch shop products:', err);

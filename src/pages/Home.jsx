@@ -4,8 +4,7 @@ import { FiArrowRight, FiTruck, FiRefreshCw, FiShield, FiHeadphones } from 'reac
 import HeroSection from '../components/HeroSection/HeroSection';
 import CategoryCard from '../components/CategoryCard/CategoryCard';
 import ProductCard from '../components/ProductCard/ProductCard';
-import { categories } from '../data/categories';
-import { getProducts } from '../api/products';
+import { getProducts, getCategories } from '../api/products';
 import { formatPrice } from '../utils/format';
 import { BASE_URL } from '../api/axios';
 
@@ -79,14 +78,19 @@ function FlashDealCard({ product }) {
 export default function Home() {
     const [activeTab, setActiveTab] = useState('featured');
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchHomeData = async () => {
             setLoading(true);
             try {
-                const data = await getProducts();
-                setProducts(data);
+                const [prodsData, catsData] = await Promise.all([
+                    getProducts(),
+                    getCategories()
+                ]);
+                setProducts(prodsData);
+                setCategories(catsData);
             } catch (err) {
                 console.error('Failed to fetch home products:', err);
             } finally {
